@@ -202,6 +202,10 @@ h1, h2, h3, h4, h5, h6, figure {
   -ms-border-radius: 50%;
   border-radius: 50%;
 }
+#header .cover-cell .social-icons,
+.cover .cover-cell .social-icons {
+  margin: 30px 0;
+}
 #header .cover-cell .social-icons li a,
 .cover .cover-cell .social-icons li a {
   color: #fff;
@@ -836,7 +840,8 @@ h1, h2, h3, h4, h5, h6, figure {
   cursor: pointer;
 }
 
-.dropdown-language:hover .dropdown-content-language {
+.dropdown-language:hover .dropdown-content-language,
+.dropdown-language:focus-within .dropdown-content-language {
   display: block;
 }
 

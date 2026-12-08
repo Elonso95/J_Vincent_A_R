@@ -161,6 +161,9 @@
 			formationContainer.style.display = "none";
 			extraContainer.style.display = "block";
 		}
+		document.getElementById('workExperienceButton').setAttribute('aria-pressed', section === 'work');
+		document.getElementById('formationButton').setAttribute('aria-pressed', section === 'formation');
+		document.getElementById('extraButton').setAttribute('aria-pressed', section !== 'work' && section !== 'formation');
 	};
 
 
