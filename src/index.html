@@ -501,10 +501,10 @@
 	<div class="dropdown-language">
 		<button class="dropbtn-language"><img id="flag" src="images/spain_flag.png" alt="Idioma / Language"><span id="lang">ES</span></button>
 		<div class="dropdown-content-language">
-			<button onclick="callToChangeLanguage('EN')"><img src="images/uk_flag.png" alt="English" lang="en"></button>
-			<button onclick="callToChangeLanguage('ES')"><img src="images/spain_flag.png" alt="Español" lang="es"></button>
-			<button onclick="callToChangeLanguage('AS')"><img src="images/asturias_flag.png" alt="Asturianu" lang="ast"></button>
-			<button onclick="callToChangeLanguage('VAL')"><img src="images/valencia_flag.png" alt="Valencià" lang="ca-valencia"></button>
+			<a href="en/" data-language="en" hreflang="en" lang="en"><img src="images/uk_flag.png" alt="English"></a>
+			<a href="./" data-language="es" hreflang="es" lang="es"><img src="images/spain_flag.png" alt="Español"></a>
+			<a href="ast/" data-language="ast" hreflang="ast" lang="ast"><img src="images/asturias_flag.png" alt="Asturianu"></a>
+			<a href="ca-valencia/" data-language="ca-valencia" hreflang="ca-valencia" lang="ca-valencia"><img src="images/valencia_flag.png" alt="Valencià"></a>
 		</div>
 	</div>
 	
@@ -518,35 +518,6 @@
 	<script src="js/jquery.waypoints.min.js"></script>
 	<!-- Main -->
 	<script src="js/main.js"></script>
-	<!-- i18n-->
-	<script src="js/i18n.js"></script>
-
-	<script>
-		function callToChangeLanguage(lang) {
-			changeLanguage(lang);
-			document.documentElement.lang = { EN: 'en', ES: 'es', AS: 'ast', VAL: 'ca-valencia' }[lang];
-			document.getElementById('lang').textContent = lang;
-			if(lang === 'EN') {
-				document.getElementById('flag').src = 'images/uk_flag.png';
-			} else if(lang === 'ES') {
-				document.getElementById('flag').src = 'images/spain_flag.png';
-			} else if (lang === 'AS') {
-				document.getElementById('flag').src = 'images/asturias_flag.png';
-			} else if (lang === 'VAL') {
-				document.getElementById('flag').src = 'images/valencia_flag.png';
-			}
-		}
-		document.addEventListener("DOMContentLoaded", function() {
-			var userLanguage = navigator.language || navigator.userLanguage;
-			if(userLanguage.includes('es')) {
-				callToChangeLanguage('ES');
-			} else if (userLanguage.includes('en')){
-				callToChangeLanguage('EN');
-			} else {
-				callToChangeLanguage('ES');
-			}
-		});
-	</script>
 
 	</body>
 </html>

@@ -1,6 +1,8 @@
-// traducciones.js
-var translates = {
-    ES: {
+module.exports = {
+    es: {
+        meta: {
+            description: "Portafolio en línea de Jose Vicente Alonso Rivera, donde puedes encontrar información sobre mi experiencia laboral y proyectos."
+        },
         about: {
             description: `
                 <h2>!Hola!</h2>
@@ -91,7 +93,10 @@ var translates = {
             work_experience_button: "Experiencia Laboral",
         }
     },
-    EN: {
+    en: {
+        meta: {
+            description: "Online portfolio of Jose Vicente Alonso Rivera, where you can find information about my work experience and projects."
+        },
         about: {
             description: `
                 <h2>Hello!</h2>
@@ -178,7 +183,10 @@ var translates = {
             work_experience_button: "Work Experience",
         }
     },
-    AS: {
+    ast: {
+        meta: {
+            description: "Portafoliu en llinia de Jose Vicente Alonso Rivera, onde pues atopar información sobre la mi esperiencia llaboral y proyeutos."
+        },
         about: {
             description: `
                 <h2>!Hola!</h2>
@@ -265,7 +273,10 @@ var translates = {
             work_experience_button: "Esperienza Llaboral",
         }
     },
-    VAL: {
+    'ca-valencia': {
+        meta: {
+            description: "Portafoli en línia de Jose Vicente Alonso Rivera, on pots trobar informació sobre la meva experiència laboral i projectes."
+        },
         about: {
             description: `
                 <h2>Hola!</h2>
@@ -354,17 +365,3 @@ var translates = {
         }
     }
 };
-
-function changeLanguage(language) {
-    var translateElements = document.getElementsByClassName('translate');
-    for (var i = 0; i < translateElements.length; i++) {
-      var element = translateElements[i];
-      var translateKey = element.getAttribute('data-key');
-      var keys = translateKey.split('.');
-      var translatedText = translates[language];
-      for (var j = 0; j < keys.length; j++) {
-        translatedText = translatedText[keys[j]];
-      }
-      element.innerHTML = translatedText;
-    }
-}

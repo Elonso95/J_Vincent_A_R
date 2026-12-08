@@ -184,6 +184,12 @@
 		changeResumeActive('extra');
 	});
 
+	$('.dropdown-content-language a').click(function() {
+		try {
+			localStorage.setItem('language', $(this).data('language'));
+		} catch (e) {}
+	});
+
 	
 	$(function(){
 		contentWayPoint();
