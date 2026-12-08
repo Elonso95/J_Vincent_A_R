@@ -34,9 +34,27 @@
 		}
 	};
 
-	// Parallax
 	var parallax = function() {
-		$(window).stellar();
+		var $elements = $('[data-parallax-ratio]');
+		if (!$elements.length) {
+			return;
+		}
+		var pending = false;
+		var update = function() {
+			var scrollTop = $(window).scrollTop();
+			$elements.each(function() {
+				var ratio = parseFloat($(this).data('parallax-ratio'));
+				$(this).css('background-position', '0px ' + (-scrollTop * (1 - ratio)) + 'px');
+			});
+			pending = false;
+		};
+		$(window).on('scroll resize', function() {
+			if (!pending) {
+				pending = true;
+				window.requestAnimationFrame(update);
+			}
+		});
+		update();
 	};
 
 	var contentWayPoint = function() {
