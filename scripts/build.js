@@ -4,7 +4,9 @@
  * Uso: node scripts/build.js
  *
  * - src/index.html es la plantilla. Los elementos con la clase "translate" y un data-key
- *   se rellenan con el texto de data/translations.js para cada idioma.
+ *   se rellenan con el texto de data/translations.js para cada idioma. Un atributo se traduce
+ *   con data-translate-<atributo>="clave", por ejemplo data-translate-alt="ui.logo".
+ * - El título de la página (title y og:title) sale de meta.title de cada idioma.
  * - El idioma por defecto se publica en la raíz y el resto en su carpeta (en/, ast/, ...).
  * - El selector de idioma muestra la bandera y el código de cada página.
  * - Copia los recursos (CSS, JS, fuentes, imágenes, documentos) y genera sitemap.xml.
@@ -54,6 +56,7 @@ function buildPage(language) {
 	const texts = translations[language];
 	const depth = site.languages[language].folder.split('/').filter(Boolean).length;
 	let html = fillTranslations(template, texts, language);
+	html = fillAttributeTranslations(html, texts, language);
 	html = setCurrentLanguage(html, language);
 	html = prefixRelativeUrls(html, '../'.repeat(depth));
 	html = setLanguageLinks(html, depth);
@@ -105,6 +108,18 @@ function getText(texts, key, language) {
 	return text;
 }
 
+function fillAttributeTranslations(html, texts, language) {
+	return html.replace(/<[a-zA-Z][\w-]*\s[^>]*\bdata-translate-[\w-]+="[^"]*"[^>]*>/g, tag => {
+		let result = tag;
+		for (const [marker, attribute, key] of tag.matchAll(/\sdata-translate-([\w-]+)="([^"]*)"/g)) {
+			const value = escapeAttribute(getText(texts, key, language));
+			result = result.replace(marker, '');
+			result = result.replace(new RegExp('(\\s' + attribute + '=")[^"]*"'), (all, start) => start + value + '"');
+		}
+		return result;
+	});
+}
+
 function setCurrentLanguage(html, language) {
 	const current = site.languages[language];
 	return html
@@ -140,6 +155,8 @@ function setHead(html, language, texts) {
 	const nl = html.includes('\r\n') ? '\r\n' : '\n';
 
 	html = html.replace(/<html lang="[^"]*">/, '<html lang="' + language + '">');
+	html = html.replace(/(<title>)[^<]*(<\/title>)/, (all, start, end) => start + escapeHtml(texts.meta.title) + end);
+	html = html.replace(/(<meta property="og:title" content=")[^"]*"/, (all, start) => start + escapeAttribute(texts.meta.title) + '"');
 	html = html.replace(/(<meta property="og:url" content=")[^"]*"/, '$1' + pageUrl + '"');
 	html = html.replace(/(<meta property="og:description" content=")[^"]*"/, '$1' + description + '"');
 	html = html.replace(/(<meta name="description" content=")[^"]*"/, '$1' + description + '"');
@@ -193,6 +210,10 @@ function buildSitemap() {
 	return '<?xml version="1.0" encoding="UTF-8"?>\n' +
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
 		urls + '\n</urlset>\n';
+}
+
+function escapeHtml(text) {
+	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function escapeAttribute(text) {
