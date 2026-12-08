@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="es">
 	<head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,12 +7,13 @@
 	<meta name="description" content="Portafolio en línea de Jose Vicente Alonso Rivera, donde puedes encontrar información sobre mi experiencia laboral y proyectos.">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<!-- Facebook and Twitter integration -->
-	<meta property="og:title" content=""/>
+	<meta property="og:type" content="website"/>
+	<meta property="og:title" content="Jose Vicente Alonso Rivera's Portfolio"/>
 	<meta property="og:image" content="https://elonso95.github.io/J_Vincent_A_R/images/preview.png"/>
-	<meta property="og:url" content=""/>
-	<meta property="og:site_name" content=""/>
-	<meta property="og:description" content=""/>
+	<meta property="og:url" content="https://elonso95.github.io/J_Vincent_A_R/"/>
+	<meta property="og:site_name" content="Jose Vicente Alonso Rivera"/>
+	<meta property="og:description" content="Portafolio en línea de Jose Vicente Alonso Rivera, donde puedes encontrar información sobre mi experiencia laboral y proyectos."/>
+	<meta property="og:locale" content="es_ES"/>
 
 	<link href="https://fonts.googleapis.com/css?family=Space+Mono" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet">
@@ -548,6 +549,7 @@
 	<script>
 		function callToChangeLanguage(lang) {
 			changeLanguage(lang);
+			document.documentElement.lang = { EN: 'en', ES: 'es', AS: 'ast', VAL: 'ca-valencia' }[lang];
 			document.getElementById('lang').textContent = lang;
 			if(lang === 'EN') {
 				document.getElementById('flag').src = 'images/uk_flag.png';
