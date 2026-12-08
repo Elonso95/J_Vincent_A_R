@@ -27,30 +27,48 @@
 	var fullHeight = function() {
 
 		if ( !isMobile.any() ) {
-			$('.js-fullheight').css('height', $(window).height());
+			$('.full-height').css('height', $(window).height());
 			$(window).resize(function(){
-				$('.js-fullheight').css('height', $(window).height());
+				$('.full-height').css('height', $(window).height());
 			});
 		}
 	};
 
-	// Parallax
 	var parallax = function() {
-		$(window).stellar();
+		var $elements = $('[data-parallax-ratio]');
+		if (!$elements.length) {
+			return;
+		}
+		var pending = false;
+		var update = function() {
+			var scrollTop = $(window).scrollTop();
+			$elements.each(function() {
+				var ratio = parseFloat($(this).data('parallax-ratio'));
+				$(this).css('background-position', '0px ' + (-scrollTop * (1 - ratio)) + 'px');
+			});
+			pending = false;
+		};
+		$(window).on('scroll resize', function() {
+			if (!pending) {
+				pending = true;
+				window.requestAnimationFrame(update);
+			}
+		});
+		update();
 	};
 
 	var contentWayPoint = function() {
 		var i = 0;
-		$('.animate-box').waypoint( function( direction ) {
+		$('.reveal').waypoint( function( direction ) {
 
 			if( direction === 'down' && !$(this.element).hasClass('animated-fast') ) {
 				
 				i++;
 
-				$(this.element).addClass('item-animate');
+				$(this.element).addClass('reveal-pending');
 				setTimeout(function(){
 
-					$('body .animate-box.item-animate').each(function(k){
+					$('body .reveal.reveal-pending').each(function(k){
 						var el = $(this);
 						setTimeout( function () {
 							var effect = el.data('animate-effect');
@@ -64,7 +82,7 @@
 								el.addClass('fadeInUp animated-fast');
 							}
 
-							el.removeClass('item-animate');
+							el.removeClass('reveal-pending');
 						},  k * 100, 'easeInOutExpo' );
 					});
 					
@@ -79,7 +97,7 @@
 
 	var goToTop = function() {
 
-		$('.js-gotop').on('click', function(event){
+		$('.back-to-top-link').on('click', function(event){
 			
 			event.preventDefault();
 
@@ -105,38 +123,13 @@
 
 			var $win = $(window);
 			if ($win.scrollTop() > 200) {
-				$('.js-top').addClass('active');
+				$('.back-to-top').addClass('active');
 			} else {
-				$('.js-top').removeClass('active');
+				$('.back-to-top').removeClass('active');
 			}
 
 		});
 	
-	};
-
-	var pieChart = function() {
-		$('.chart').easyPieChart({
-			scaleColor: false,
-			lineWidth: 4,
-			lineCap: 'butt',
-			barColor: '#FF9000',
-			trackColor:	"#f5f5f5",
-			size: 160,
-			animate: 1000
-		});
-	};
-
-	var skillsWayPoint = function() {
-		if ($('#fh5co-skills').length > 0 ) {
-			$('#fh5co-skills').waypoint( function( direction ) {
-										
-				if( direction === 'down' && !$(this.element).hasClass('animated') ) {
-					setTimeout( pieChart , 400);					
-					$(this.element).addClass('animated');
-				}
-			} , { offset: '90%' } );
-		}
-
 	};
 
 	var changeResumeActive = function(section) {
@@ -168,12 +161,15 @@
 			formationContainer.style.display = "none";
 			extraContainer.style.display = "block";
 		}
+		document.getElementById('workExperienceButton').setAttribute('aria-pressed', section === 'work');
+		document.getElementById('formationButton').setAttribute('aria-pressed', section === 'formation');
+		document.getElementById('extraButton').setAttribute('aria-pressed', section !== 'work' && section !== 'formation');
 	};
 
 
 	// Loading page
 	var loaderPage = function() {
-		$(".fh5co-loader").fadeOut("slow");
+		$(".page-loader").fadeOut("slow");
 	};
 
 	$('#workExperienceButton').click(function() {
@@ -196,8 +192,6 @@
 		fullHeight();
 		parallax();
 		changeResumeActive('work');
-		// pieChart();
-		skillsWayPoint();
 	});
 
 
