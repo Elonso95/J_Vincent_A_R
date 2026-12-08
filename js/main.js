@@ -27,9 +27,9 @@
 	var fullHeight = function() {
 
 		if ( !isMobile.any() ) {
-			$('.js-fullheight').css('height', $(window).height());
+			$('.full-height').css('height', $(window).height());
 			$(window).resize(function(){
-				$('.js-fullheight').css('height', $(window).height());
+				$('.full-height').css('height', $(window).height());
 			});
 		}
 	};
@@ -59,16 +59,16 @@
 
 	var contentWayPoint = function() {
 		var i = 0;
-		$('.animate-box').waypoint( function( direction ) {
+		$('.reveal').waypoint( function( direction ) {
 
 			if( direction === 'down' && !$(this.element).hasClass('animated-fast') ) {
 				
 				i++;
 
-				$(this.element).addClass('item-animate');
+				$(this.element).addClass('reveal-pending');
 				setTimeout(function(){
 
-					$('body .animate-box.item-animate').each(function(k){
+					$('body .reveal.reveal-pending').each(function(k){
 						var el = $(this);
 						setTimeout( function () {
 							var effect = el.data('animate-effect');
@@ -82,7 +82,7 @@
 								el.addClass('fadeInUp animated-fast');
 							}
 
-							el.removeClass('item-animate');
+							el.removeClass('reveal-pending');
 						},  k * 100, 'easeInOutExpo' );
 					});
 					
@@ -97,7 +97,7 @@
 
 	var goToTop = function() {
 
-		$('.js-gotop').on('click', function(event){
+		$('.back-to-top-link').on('click', function(event){
 			
 			event.preventDefault();
 
@@ -123,9 +123,9 @@
 
 			var $win = $(window);
 			if ($win.scrollTop() > 200) {
-				$('.js-top').addClass('active');
+				$('.back-to-top').addClass('active');
 			} else {
-				$('.js-top').removeClass('active');
+				$('.back-to-top').removeClass('active');
 			}
 
 		});
@@ -166,7 +166,7 @@
 
 	// Loading page
 	var loaderPage = function() {
-		$(".fh5co-loader").fadeOut("slow");
+		$(".page-loader").fadeOut("slow");
 	};
 
 	$('#workExperienceButton').click(function() {
