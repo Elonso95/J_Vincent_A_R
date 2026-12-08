@@ -132,7 +132,10 @@
 	
 	};
 
+	var activeResume = 'work';
+
 	var changeResumeActive = function(section) {
+		activeResume = section;
 		var workTitle = document.getElementById('workExperienceHeadingButton');
 		var formationTitle = document.getElementById('formationHeadingButton');
 		var extraTitle = document.getElementById('extraHeadingButton');
@@ -184,13 +187,46 @@
 		changeResumeActive('extra');
 	});
 
+	var sectionIds = ['header', 'about', 'resume', 'skills', 'highlights'];
+
+	var savePosition = function() {
+		var current = sectionIds[0];
+		sectionIds.forEach(function(id) {
+			if (document.getElementById(id).getBoundingClientRect().top <= 1) {
+				current = id;
+			}
+		});
+		var position = {
+			section: current,
+			offset: window.pageYOffset - $('#' + current).offset().top,
+			resume: activeResume
+		};
+		try {
+			sessionStorage.setItem('position', JSON.stringify(position));
+		} catch (e) {}
+	};
+
+	var restorePosition = function() {
+		var position;
+		try {
+			position = JSON.parse(sessionStorage.getItem('position'));
+			sessionStorage.removeItem('position');
+		} catch (e) {}
+		if (!position || sectionIds.indexOf(position.section) === -1) {
+			return;
+		}
+		changeResumeActive(position.resume);
+		window.scrollTo(0, $('#' + position.section).offset().top + position.offset);
+	};
+
 	$('.dropdown-content-language a').click(function() {
 		try {
 			localStorage.setItem('language', $(this).data('language'));
 		} catch (e) {}
+		savePosition();
 	});
 
-	
+
 	$(function(){
 		contentWayPoint();
 		goToTop();
@@ -198,6 +234,7 @@
 		fullHeight();
 		parallax();
 		changeResumeActive('work');
+		restorePosition();
 	});
 
 
