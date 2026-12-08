@@ -1,7 +1,13 @@
 module.exports = {
     es: {
         meta: {
-            description: "Portafolio en línea de Jose Vicente Alonso Rivera, donde puedes encontrar información sobre mi experiencia laboral y proyectos."
+            description: "Portafolio en línea de Jose Vicente Alonso Rivera, donde puedes encontrar información sobre mi experiencia laboral y proyectos.",
+            title: "Portafolio de Jose Vicente Alonso Rivera"
+        },
+        ui: {
+            back_to_top: "Volver arriba",
+            language: "Cambiar idioma",
+            logo: "Logo de mi sitio"
         },
         about: {
             description: `
@@ -38,6 +44,8 @@ module.exports = {
             skill4: "Dirección de cortos, videoclips y documentales."
         },
         resume: {
+            film: "Película",
+            series: "Serie",
             advanced_digital_video: "Edición en video digital avanzado",
             audiovisual_production: "Asistencia a la producción de audiovisuales",
             audiovisual_production_list: `
@@ -95,7 +103,13 @@ module.exports = {
     },
     en: {
         meta: {
-            description: "Online portfolio of Jose Vicente Alonso Rivera, where you can find information about my work experience and projects."
+            description: "Online portfolio of Jose Vicente Alonso Rivera, where you can find information about my work experience and projects.",
+            title: "Jose Vicente Alonso Rivera's Portfolio"
+        },
+        ui: {
+            back_to_top: "Back to top",
+            language: "Change language",
+            logo: "My site logo"
         },
         about: {
             description: `
@@ -131,6 +145,8 @@ module.exports = {
             skill4: "Direction of shorts, music videos and documentaries."
         },
         resume: {
+            film: "Film",
+            series: "Series",
             advanced_digital_video: "Advanced digital video editing",
             audiovisual_production: "Assistance in audiovisual production",
             audiovisual_production_list: `
@@ -185,7 +201,13 @@ module.exports = {
     },
     ast: {
         meta: {
-            description: "Portafoliu en llinia de Jose Vicente Alonso Rivera, onde pues atopar información sobre la mi esperiencia llaboral y proyeutos."
+            description: "Portafoliu en llinia de Jose Vicente Alonso Rivera, onde pues atopar información sobre la mi esperiencia llaboral y proyeutos.",
+            title: "Portafoliu de Jose Vicente Alonso Rivera"
+        },
+        ui: {
+            back_to_top: "Volver arriba",
+            language: "Camudar la llingua",
+            logo: "Logu del mio sitiu"
         },
         about: {
             description: `
@@ -221,6 +243,8 @@ module.exports = {
             skill4: "Direición de curtios, videoclips y documentales."
         },
         resume: {
+            film: "Película",
+            series: "Serie",
             advanced_digital_video: "Edición en video dixital avanzáu",
             audiovisual_production: "Asistencia a la producción d’audiovisuales",
             audiovisual_production_list: `
@@ -275,7 +299,13 @@ module.exports = {
     },
     'ca-valencia': {
         meta: {
-            description: "Portafoli en línia de Jose Vicente Alonso Rivera, on pots trobar informació sobre la meva experiència laboral i projectes."
+            description: "Portafoli en línia de Jose Vicente Alonso Rivera, on pots trobar informació sobre la meva experiència laboral i projectes.",
+            title: "Portafoli de Jose Vicente Alonso Rivera"
+        },
+        ui: {
+            back_to_top: "Tornar amunt",
+            language: "Canviar l'idioma",
+            logo: "Logotip del meu lloc"
         },
         about: {
             description: `
@@ -312,6 +342,8 @@ module.exports = {
             skill4: "Direcció de curts, videoclips i documentals."
         },
         resume: {
+            film: "Pel·lícula",
+            series: "Sèrie",
             advanced_digital_video: "Edició en vídeo digital avançat",
             audiovisual_production: "Assistència a la producció d’audiovisuals",
             audiovisual_production_list: `
